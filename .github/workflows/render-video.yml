@@ -1,0 +1,31 @@
+name: Render gender reveal video
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Render 4K vertical video
+        run: npm run render:4k
+
+      - name: Upload video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: revelacion-genero-4k
+          path: out/revelacion-genero-4k.mp4
