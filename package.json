@@ -1,0 +1,25 @@
+{
+  "name": "revelacion-genero-video",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "preview": "remotion preview",
+    "still": "remotion still GenderRevealInvite --frame=1440 --scale=0.25 out/final-card.png",
+    "render": "remotion render GenderRevealInvite out/revelacion-genero.mp4 --codec=h264 --pixel-format=yuv420p",
+    "render:4k": "remotion render GenderRevealInvite out/revelacion-genero-4k.mp4 --codec=h264 --pixel-format=yuv420p --scale=2"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.360",
+    "@remotion/media": "^4.0.360",
+    "@remotion/renderer": "^4.0.360",
+    "remotion": "^4.0.360",
+    "typescript": "^5.5.4"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
